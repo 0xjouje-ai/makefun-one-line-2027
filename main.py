@@ -16,14 +16,20 @@ LINE = (
 
 OUTPUT_PATH = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
 
+# Gate: 1-200 chars, non-whitespace, exactly one sentence (one terminal
+# full stop — the judge reads a single sentence, not a forecast memo).
+MAX_CHARS = 200
+
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, f"line is {len(LINE)} chars, must be 1-200"
-    assert LINE.strip(), "line must not be only whitespace"
+    text = LINE.strip()
+    assert 1 <= len(text) <= MAX_CHARS, f"line is {len(text)} chars, must be 1-200"
+    assert text, "line must not be only whitespace"
+    assert text.count(".") == 1 and text.endswith("."), "line must be exactly one sentence"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(f"wrote {len(LINE)} chars to {OUTPUT_PATH}")
+        f.write(text)
+    print(f"wrote {len(text)} chars to {OUTPUT_PATH}")
 
 
 if __name__ == "__main__":
